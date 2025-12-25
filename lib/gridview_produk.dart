@@ -142,7 +142,7 @@ class _hompageState extends State<gvp> {
       itemCount: _listproduk.length,
       itemBuilder: (context, index) {
         // for local hosting kedetek int
-        // int ajine = _listproduk[index]['harga'];
+        int ajine = _listproduk[index]['harga'];
 
         // for internet hosting kedetek sebagai string
         // int ajine = int.parse(_listproduk[index]['harga']);
@@ -183,13 +183,23 @@ class _hompageState extends State<gvp> {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 _listproduk[index]['nama_produk'],
               ),
-              Text(usernames),
-              // Text(sph(ajine).toString()),
+              // Text(usernames),
+              Text(sph(ajine).toString()),
               Text('Stok : ' + _listproduk[index]['stok'].toString()),
             ],
           )),
         );
       },
+    );
+
+    final sambutan = Center(
+      child: Image.asset(
+        'assets/images/home.png',
+        width: 400,
+        height: 400,
+        fit: BoxFit
+            .cover, // Opsi untuk mengatur bagaimana gambar cocok dengan ukurannya
+      ),
     );
 
     final cobain = Center(
@@ -201,11 +211,7 @@ class _hompageState extends State<gvp> {
       ),
     );
 
-    final _listHalaman = <Widget>[
-      Center(child: Text('data')),
-      uai,
-      AccountScreen(),
-    ];
+    final _listHalaman = <Widget>[sambutan, uai, AccountScreen()];
 
     final _listAppbar = <Widget>[
       Text(style: TextStyle(color: Colors.white), 'HOME'),
